@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101b35">
+<title>APEX Desktop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="desktop">
+<header>
+  <b>APEX DESKTOP</b>
+  <span id="clock">00:00</span>
+</header>
+
+<main id="windows">
+  <section class="window" id="files">
+    <div class="bar">📁 Files
+      <button onclick="hide('files')">−</button>
+    </div>
+    <div class="content">
+      My Files<br><br>
+      Documents<br>Downloads<br>Pictures
+    </div>
+  </section>
+
+  <section class="window" id="browser">
+    <div class="bar">🌐 Browser
+      <button onclick="hide('browser')">−</button>
+    </div>
+    <div class="content">Welcome to APEX Browser</div>
+  </section>
+
+  <section class="window" id="settings">
+    <div class="bar">⚙️ Settings
+      <button onclick="hide('settings')">−</button>
+    </div>
+    <div class="content">APEX Desktop Settings</div>
+  </section>
+
+  <section class="window" id="notes">
+    <div class="bar">📝 Notes
+      <button onclick="hide('notes')">−</button>
+    </div>
+    <div class="content">
+      <textarea placeholder="Write something..."></textarea>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <button onclick="show('files')">📁</button>
+  <button onclick="show('browser')">🌐</button>
+  <button onclick="show('settings')">⚙️</button>
+  <button onclick="show('notes')">📝</button>
+</footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
