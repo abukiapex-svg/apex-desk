@@ -4,60 +4,93 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101b35">
 <title>APEX Desktop</title>
-<link rel="stylesheet" href="style.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:white;background:#101827}
+#top{height:35px;background:#111827;display:flex;align-items:center;justify-content:space-between;padding:0 15px;font-size:13px}
+#desktop{height:calc(100dvh - 105px);padding:25px;background:radial-gradient(circle at 75% 25%,#24516c,#14243c 45%,#080e1b)}
+.icons{display:grid;grid-template-columns:repeat(2,85px);gap:25px}
+.app{width:80px;text-align:center;padding:12px 4px;border-radius:12px;cursor:pointer;font-size:12px}
+.app:active,.app:hover{background:#ffffff25}
+.app span{display:block;font-size:32px;margin-bottom:8px}
+#dock{height:70px;background:#101827ed;display:flex;align-items:center;justify-content:center;gap:12px}
+.dockapp{font-size:27px;background:#ffffff16;border-radius:12px;padding:10px;cursor:pointer}
+.window{position:absolute;top:15%;left:5%;width:90%;height:65%;background:#172438;border:1px solid #49627c;border-radius:12px;box-shadow:0 10px 40px #0009;display:none;overflow:hidden}
+.winhead{height:42px;background:#263a50;padding:12px;display:flex;justify-content:space-between}
+.winbody{padding:15px;height:calc(100% - 42px);overflow:auto}
+.close{cursor:pointer;color:#ff8585}
+pre{white-space:pre-wrap;color:#9be5ad}
+#menu{display:none;position:absolute;bottom:80px;left:10px;background:#1c2b40;padding:15px;border-radius:14px;width:230px}
+#menu div{padding:12px;cursor:pointer}
+#menu div:hover{background:#ffffff20}
+</style>
 </head>
 <body>
-<div class="desktop">
-<header>
-  <b>APEX DESKTOP</b>
-  <span id="clock">00:00</span>
-</header>
-
-<main id="windows">
-  <section class="window" id="files">
-    <div class="bar">📁 Files
-      <button onclick="hide('files')">−</button>
-    </div>
-    <div class="content">
-      My Files<br><br>
-      Documents<br>Downloads<br>Pictures
-    </div>
-  </section>
-
-  <section class="window" id="browser">
-    <div class="bar">🌐 Browser
-      <button onclick="hide('browser')">−</button>
-    </div>
-    <div class="content">Welcome to APEX Browser</div>
-  </section>
-
-  <section class="window" id="settings">
-    <div class="bar">⚙️ Settings
-      <button onclick="hide('settings')">−</button>
-    </div>
-    <div class="content">APEX Desktop Settings</div>
-  </section>
-
-  <section class="window" id="notes">
-    <div class="bar">📝 Notes
-      <button onclick="hide('notes')">−</button>
-    </div>
-    <div class="content">
-      <textarea placeholder="Write something..."></textarea>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <button onclick="show('files')">📁</button>
-  <button onclick="show('browser')">🌐</button>
-  <button onclick="show('settings')">⚙️</button>
-  <button onclick="show('notes')">📝</button>
-</footer>
+<div id="top">
+<b>◈ APEX</b><span>Developer Desktop</span><span id="clock">--:--</span>
 </div>
 
-<script src="app.js"></script>
+<div id="desktop">
+<div class="icons">
+<div class="app" onclick="openApp('Files')"><span>📁</span>Files</div>
+<div class="app" onclick="openApp('Terminal')"><span>⌨️</span>Terminal</div>
+<div class="app" onclick="openApp('Code Studio')"><span>💻</span>Code Studio</div>
+<div class="app" onclick="openApp('Settings')"><span>⚙️</span>Settings</div>
+<div class="app" onclick="openApp('Browser')"><span>🌐</span>Browser</div>
+<div class="app" onclick="openApp('System Monitor')"><span>📊</span>Monitor</div>
+</div>
+</div>
+
+<div id="dock">
+<div class="dockapp" onclick="toggleMenu()">☰</div>
+<div class="dockapp" onclick="openApp('Files')">📁</div>
+<div class="dockapp" onclick="openApp('Terminal')">⌨️</div>
+<div class="dockapp" onclick="openApp('Code Studio')">💻</div>
+<div class="dockapp" onclick="openApp('Settings')">⚙️</div>
+</div>
+
+<div id="menu">
+<b>APEX Applications</b>
+<div onclick="openApp('Files')">📁 File Manager</div>
+<div onclick="openApp('Terminal')">⌨️ Terminal</div>
+<div onclick="openApp('Code Studio')">💻 Code Studio</div>
+<div onclick="openApp('Settings')">⚙️ Settings</div>
+<div onclick="openApp('System Monitor')">📊 System Monitor</div>
+</div>
+
+<div id="window" class="window">
+<div class="winhead"><b id="title">Application</b><span class="close" onclick="closeApp()">✕</span></div>
+<div class="winbody" id="content"></div>
+</div>
+
+<script>
+const win=document.getElementById('window');
+const title=document.getElementById('title');
+const content=document.getElementById('content');
+function openApp(name){
+document.getElementById('menu').style.display='none';
+title.textContent=name;
+const pages={
+Files:'<h2>📁 File Manager</h2><p>Home</p><p>Documents</p><p>Downloads</p><p>Projects</p>',
+Terminal:'<h2>⌨️ APEX Terminal</h2><pre>APEX Developer Environment\nAndroid WebView interface\nFor real commands, open your installed Termux app.</pre>',
+'Code Studio':'<h2>💻 Developer Studio</h2><textarea style="width:100%;height:65%;background:#0b1420;color:#9be5ad;padding:12px" placeholder="Write your code here..."></textarea>',
+Settings:'<h2>⚙️ Settings</h2><button onclick="document.body.style.background=\'#101827\'">Dark theme</button><button onclick="document.body.style.background=\'#334155\'">Blue theme</button>',
+Browser:'<h2>🌐 Browser</h2><p>Open your Android browser to browse the internet.</p>',
+'System Monitor':'<h2>📊 System Monitor</h2><p>APEX Desktop is running.</p><p>Interface: WebView</p><p>Mode: Android</p>'
+};
+content.innerHTML=pages[name]||'<h2>'+name+'</h2>';
+win.style.display='block';
+}
+function closeApp(){win.style.display='none'}
+function toggleMenu(){
+const m=document.getElementById('menu');
+m.style.display=m.style.display==='block'?'none':'block';
+}
+function updateClock(){
+document.getElementById('clock').textContent=new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
+}
+setInterval(updateClock,1000);updateClock();
+</script>
 </body>
 </html>
